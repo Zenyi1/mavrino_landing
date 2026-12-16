@@ -4,7 +4,7 @@ import {Text} from '@astryxdesign/core/Text';
 import {Link} from '@astryxdesign/core/Link';
 import {Mark} from './art/Logo';
 import {Contact} from './Contact';
-import dunes from './assets/white-sands-dunes.jpg';
+import badwater from './assets/badwater.jpg';
 import desert from './assets/white-sands.jpg';
 
 function Wordmark() {
@@ -22,7 +22,7 @@ export function Home() {
   return (
     <>
       <VStack as="header" id="top" className="band hero photo">
-        <img className="photo-bg" src={dunes} alt="" />
+        <img className="photo-bg" src={badwater} alt="" />
         <HStack as="nav" className="wrap" hAlign="between" vAlign="center" gap={4}>
           <Wordmark />
           <Link href="#contact" color="inherit" className="navlink">Contact</Link>

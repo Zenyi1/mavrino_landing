@@ -13,7 +13,7 @@ export const mavrinoTheme = defineTheme({
     heading: {family: 'Space Grotesk', fallbacks: sans, weights: {1: 'semibold', 2: 'semibold', 3: 'semibold'}},
     code: {family: 'ui-monospace', fallbacks: '"SF Mono", Monaco, Consolas, monospace'},
   },
-  // One look in light and dark: white, cream and orange. Small text uses a deeper cut of the orange to stay readable.
+  // One look in light and dark: white, cream and orange, with a muted grey for the photographic hero. Small text uses a deeper cut of the orange to stay readable.
   tokens: {
     '--color-accent': ['#e8572a', '#e8572a'],
     '--color-accent-muted': ['#fde9dc', '#fde9dc'],
@@ -32,5 +32,6 @@ export const mavrinoTheme = defineTheme({
     '--brand-orange': '#e8572a',
     '--brand-cream': '#f7c4a0',
     '--brand-white': '#ffffff',
+    '--brand-grey': '#3a3a3a',
   },
 });

@@ -34,10 +34,7 @@ export function Contact() {
   return (
     <VStack as="section" id="contact" className="band contact">
       <Grid columns={{minWidth: 320, max: 2}} gap={10} className="wrap">
-        <VStack gap={3}>
-          <Heading level={2} type="display-2" color="inherit" textWrap="balance">Deploy models that can’t afford to fail.</Heading>
-          <Text type="large" color="inherit">Reach out.</Text>
-        </VStack>
+        <Heading level={2} type="display-2" color="inherit" textWrap="balance">Deploy models where they can’t afford to fail.</Heading>
         {state === 'sent' ? (
           <VStack role="status" gap={2} vAlign="center">
             <Heading level={3} color="inherit">Thank you.</Heading>

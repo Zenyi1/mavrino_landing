@@ -1,4 +1,4 @@
-/* Layout and art. Every colour is white, cream or orange from Mavrino's theme. */
+/* Layout and art. White, cream and orange from Mavrino's theme; the hero alone is muted grey. */
 :root { color-scheme: light; }
 body { background: var(--color-background-body); overflow-x: clip; }
 html { scroll-behavior: smooth; }
@@ -19,24 +19,25 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--brand-orange); 
 .photo::after { content: ""; position: absolute; inset: 0; z-index: -1; }
 @keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.1) translateY(-1.5%); } }
 
-.hero { min-height: max(100vh, 600px); padding-top: var(--spacing-5); justify-content: space-between; }
-.hero .photo-bg { object-position: 50% 70%; }
-.hero::after { background: linear-gradient(0deg, color-mix(in srgb, var(--brand-orange) 88%, transparent) 0%, color-mix(in srgb, var(--brand-orange) 40%, transparent) 38%, transparent 62%),
-  linear-gradient(180deg, color-mix(in srgb, var(--brand-orange) 80%, transparent) 0%, color-mix(in srgb, var(--brand-orange) 30%, transparent) 14%, transparent 26%); }
+.hero { min-height: max(100vh, 600px); padding-top: var(--spacing-5); justify-content: space-between; background: var(--brand-grey); }
+.hero .photo-bg { object-position: 50% 62%; }
+.hero::after { background: linear-gradient(0deg, color-mix(in srgb, var(--brand-grey) 82%, transparent) 0%, color-mix(in srgb, var(--brand-grey) 35%, transparent) 40%, transparent 64%),
+  linear-gradient(180deg, color-mix(in srgb, var(--brand-grey) 55%, transparent) 0%, transparent 22%); }
 .hero-text { margin-top: auto; }
 .hero h1 { font-size: clamp(48px, 8.5vw, 128px); line-height: 0.95; letter-spacing: -0.045em; font-weight: 500; max-width: 9em; }
 .hero-text > :last-child { font-size: clamp(18px, 1.8vw, 24px); max-width: 28em; }
 
 .contact { color: var(--brand-orange); background: var(--brand-white); }
 .contact h2 { font-size: clamp(38px, 5.4vw, 72px); line-height: 1; letter-spacing: -0.04em; font-weight: 500; }
-.contact h2 + * { font-size: clamp(20px, 2vw, 26px); }
 .contact form button[type=submit] { align-self: start; min-width: 160px; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
 .finale { min-height: max(100vh, 600px); justify-content: flex-end;
   padding: var(--spacing-10) max(5vw, var(--spacing-4)) max(var(--spacing-6), env(safe-area-inset-bottom)); }
 .finale .photo-bg { object-position: 50% 45%; }
-.finale::after { background: linear-gradient(180deg, transparent 55%, color-mix(in srgb, var(--brand-orange) 70%, transparent) 100%); }
+.finale::after { background:
+  linear-gradient(180deg, var(--brand-white) 0%, color-mix(in srgb, var(--brand-white) 75%, transparent) 10%, color-mix(in srgb, var(--brand-white) 30%, transparent) 24%, transparent 40%),
+  linear-gradient(180deg, transparent 55%, color-mix(in srgb, var(--brand-orange) 70%, transparent) 100%); }
 .giant { display: block; margin: 0 calc(-1 * max(5vw, var(--spacing-4))); text-align: center;
   font: 600 clamp(96px, 25.5vw, 400px)/0.78 var(--font-family-heading); letter-spacing: -0.065em; color: var(--brand-white);
   white-space: nowrap; user-select: none; }

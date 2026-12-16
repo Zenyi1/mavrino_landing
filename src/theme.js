@@ -3,7 +3,7 @@ import {neutralTheme} from '@astryxdesign/theme-neutral';
 
 const sans = 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
 
-// Neutral, recoloured for Mavrino from a desert dusk: violet and apricot are the two main colours, ember the accent.
+// Neutral, recoloured for Mavrino: white and cream grounds, orange for accents.
 export const mavrinoTheme = defineTheme({
   name: 'mavrino',
   extends: neutralTheme,
@@ -13,21 +13,21 @@ export const mavrinoTheme = defineTheme({
     heading: {family: 'Space Grotesk', fallbacks: sans, weights: {1: 'semibold', 2: 'semibold', 3: 'semibold'}},
     code: {family: 'ui-monospace', fallbacks: '"SF Mono", Monaco, Consolas, monospace'},
   },
+  // One look in light and dark: white, cream and orange, with warm near-black text for reading.
   tokens: {
-    '--color-accent': ['#241e3a', '#f7c4a0'],
-    '--color-accent-muted': ['#efe6e0', '#2c2545'],
-    '--color-text-accent': ['#241e3a', '#f7c4a0'],
-    '--color-icon-accent': ['#241e3a', '#f7c4a0'],
-    '--color-on-accent': ['#f8f4ef', '#17132a'],
-    '--color-text-primary': ['#241e3a', '#f8f4ef'],
-    '--color-text-secondary': ['#6b6478', '#b9b0c4'],
-    '--color-border': ['#e6ddd6', '#342d4a'],
-    '--color-background-body': ['#f8f4ef', '#17132a'],
+    '--color-accent': ['#e8572a', '#e8572a'],
+    '--color-accent-muted': ['#fbe4d4', '#fbe4d4'],
+    '--color-text-accent': ['#c2410c', '#c2410c'],
+    '--color-icon-accent': ['#e8572a', '#e8572a'],
+    '--color-on-accent': ['#ffffff', '#ffffff'],
+    '--color-text-primary': ['#2b160d', '#2b160d'],
+    '--color-text-secondary': ['#7a5a4a', '#7a5a4a'],
+    '--color-border': ['#f2d3bd', '#f2d3bd'],
+    '--color-background-body': ['#ffffff', '#ffffff'],
   },
   localTokens: {
-    '--brand-dusk': '#241e3a',
-    '--brand-apricot': '#f7c4a0',
-    '--brand-ember': '#e8572a',
-    '--brand-paper': '#f8f4ef',
+    '--brand-orange': '#e8572a',
+    '--brand-cream': '#f7c4a0',
+    '--brand-white': '#ffffff',
   },
 });

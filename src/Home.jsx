@@ -5,7 +5,7 @@ import {Text} from '@astryxdesign/core/Text';
 import {Link} from '@astryxdesign/core/Link';
 import {Mark} from './art/Logo';
 import {Network} from './art/Network';
-import dusk from './assets/white-sands-dusk.jpg';
+import desert from './assets/white-sands.jpg';
 
 const POINTS = [
   ['Most AI is dual use.', 'A model that can cure cancer can design a pathogen.'],
@@ -47,14 +47,14 @@ export function Home() {
           {POINTS.map(([h, t]) => (
             <VStack key={h} gap={1} className="point">
               <Heading level={3}>{h}</Heading>
-              <Text color="secondary">{t}</Text>
+              <Text>{t}</Text>
             </VStack>
           ))}
         </Grid>
       </VStack>
 
       <VStack as="footer" className="finale">
-        <img className="finale-photo" src={dusk} alt="" />
+        <img className="finale-photo" src={desert} alt="" />
         <Heading level={2} type="display-1" color="inherit" justify="center" textWrap="balance" className="wrap finale-title">
           Safety is the product.
         </Heading>
@@ -63,7 +63,7 @@ export function Home() {
         </Text>
         <HStack className="wrap baseline" hAlign="between" vAlign="center" gap={4} wrap="wrap">
           <Wordmark />
-          <Text type="supporting" color="inherit" className="soft">© 2026 Mavrino · Photo: Sierra Blanca from White Sands, New Mexico (NPS, public domain)</Text>
+          <Text type="supporting" color="inherit" className="soft">© 2026 Mavrino</Text>
         </HStack>
       </VStack>
     </>

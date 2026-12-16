@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mavrino</title>
+<meta name="claude:search" content="Landing page for Mavrino, a company building AI models that critical infrastructure operators can trust. Large animated illustrations show a neural network watched by interpretability probes that block off-task signals, a dual-use molecule, and a skyline of nuclear plant, power grid, dam and pipeline. A bold cobalt, white and vermilion mission-driven startup homepage.">
+<meta name="description" content="Mavrino turns frontier interpretability and AI control research into models critical infrastructure can trust.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a3cff'/%3E%3Cpath d='M8 24V9l8 9.5L24 9v15' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='18.5' r='3' fill='%23ff4a1c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#070a1c);
+  --ink:light-dark(#0b0d14,#eef1ff);
+  --ink2:light-dark(#4a4f63,#a9b0cf);
+  --co:light-dark(#1a3cff,#1029c4);
+  --line:light-dark(#1a3cff,#8ea0ff);
+  --tint:light-dark(#e8edff,#111a47);
+  --steam:light-dark(#dde2ef,#262e55);
+  --dk:light-dark(#0b0d14,#020308);
+  --acc:#ff4a1c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.02em;margin:0 0 20px}
+h1{font-size:clamp(38px,5vw,56px)}
+h2{font-size:clamp(32px,4.2vw,52px)}
+p{margin:0;max-width:34em}
+a{color:inherit}
+.band{padding-block:clamp(56px,8vw,120px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center}
+.split.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--ink2)}
+canvas{display:block;width:100%}
+.cv{height:clamp(300px,38vw,460px)}
+
+/* logo */
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 22px/1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+.logo svg{width:34px;height:34px}
+
+/* hero */
+.hero{background:var(--co);color:#fff;padding-top:max(20px,env(safe-area-inset-top,0px));min-height:min(100vh,900px);display:flex;flex-direction:column}
+.hero .lede{color:rgba(255,255,255,.82)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1240px;margin:0 auto;width:100%}
+nav div{display:flex;gap:4px}
+nav div a{text-decoration:none;padding:12px 14px;border-radius:999px;font-weight:500}
+nav div a:hover{background:rgba(255,255,255,.14)}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px}
+.hero .split{flex:1;width:100%;margin-top:clamp(16px,3vw,40px)}
+.hero canvas{height:clamp(380px,64vh,660px)}
+
+/* dual */
+.dual{background:var(--dk);color:#fff}
+.dual .lede{color:rgba(255,255,255,.75)}
+
+/* last mile */
+.city{margin-top:clamp(28px,4vw,56px);overflow-x:auto}
+.city svg{display:block;width:100%;min-width:720px;height:auto}
+.city text{font:500 19px Inter,sans-serif;fill:var(--ink2)}
+.city .warn{fill:var(--acc);font-weight:600}
+.st{fill:var(--tint);stroke:var(--line);stroke-width:2.5;stroke-linejoin:round}
+.sh{fill:var(--line);opacity:.14}
+.ln{fill:none;stroke:var(--line);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.wire{fill:none;stroke:var(--ink2);stroke-width:1.5;opacity:.55}
+.pulse{fill:none;stroke:var(--line);stroke-width:4;stroke-linecap:round;stroke-dasharray:10 140;animation:pulse 1.6s linear infinite}
+.flow{fill:none;stroke:var(--line);stroke-width:3;stroke-dasharray:8 10;animation:flow .9s linear infinite}
+.puff{fill:var(--steam);transform-box:fill-box;transform-origin:center;animation:rise 6s ease-out infinite}
+.drop{fill:var(--line);animation:fall 3.2s ease-in infinite}
+.ring{fill:none;stroke:var(--acc);stroke-width:2.5;transform-box:fill-box;transform-origin:center;animation:hit 3.2s linear infinite}
+@keyframes pulse{to{stroke-dashoffset:-150}}
+@keyframes flow{to{stroke-dashoffset:-36}}
+@keyframes rise{0%{transform:translateY(10px) scale(.6);opacity:0}25%{opacity:1}100%{transform:translateY(-34px) scale(1.5);opacity:0}}
+@keyframes fall{0%{transform:translateY(0);opacity:0}15%{opacity:1}78%{transform:translateY(80px);opacity:1}86%,100%{transform:translateY(80px);opacity:0}}
+@keyframes hit{0%,76%{transform:scale(.2);opacity:0}80%{opacity:1}100%{transform:scale(2.6);opacity:0}}
+
+/* approach */
+.how{background:var(--co);color:#fff}
+.how .lede{color:rgba(255,255,255,.82)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:clamp(40px,5vw,72px)}
+.steps div{border-top:1px solid rgba(255,255,255,.35);padding-top:18px}
+.steps b{display:block;font:600 22px/1.2 "Space Grotesk",Inter,sans-serif;margin-bottom:6px}
+.steps p{color:rgba(255,255,255,.8)}
+
+/* close */
+.close{text-align:center}
+.close .wrap{display:flex;flex-direction:column;align-items:center}
+.close h2{max-width:14em}
+.close p{margin-inline:auto}
+.big{width:clamp(120px,16vw,180px);height:auto;margin-bottom:36px;color:var(--ink)}
+.big .wave{fill:none;stroke:var(--acc);stroke-width:.8;transform-box:fill-box;transform-origin:center;animation:wave 3s ease-out infinite}
+.big .wave+.wave{animation-delay:1.5s}
+@keyframes wave{0%{transform:scale(1);opacity:.9}100%{transform:scale(4.5);opacity:0}}
+.draw{stroke-dasharray:70;stroke-dashoffset:70;animation:draw 2.4s .2s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+footer{background:var(--dk);color:rgba(255,255,255,.8);padding:32px max(5vw,16px) calc(32px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer .logo{color:#fff}
+footer small{font-size:14px}
+
+@media(max-width:860px){
+  .split,.split.rev{grid-template-columns:minmax(0,1fr)}
+  .split.rev .txt{order:-1}
+  .hero canvas{height:clamp(340px,56vh,520px)}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .city text{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important}
+  .draw{stroke-dashoffset:0}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mk" viewBox="0 0 32 32">
+    <path d="M6 26V7l10 12L26 7v19" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="16" cy="19" r="3.3" fill="#ff4a1c"/>
+  </symbol>
+</svg>
+
+<header class="hero band">
+  <nav>
+    <a class="logo" href="#top" id="top" aria-label="Mavrino home"><svg aria-hidden="true"><use href="#mk"/></svg>Mavrino</a>
+    <div><a href="#mission">Mission</a><a href="#approach">Approach</a></div>
+  </nav>
+  <div class="split">
+    <div class="txt">
+      <h1>AI that critical infrastructure can trust.</h1>
+      <p class="lede">Frontier interpretability and AI control research, turned into models for the plant, the grid, the dam and the pipeline.</p>
+    </div>
+    <canvas id="cvHero" aria-label="A neural network passes signals from input to output. A probe watches its middle layer and blocks off-task signals, which flash red."></canvas>
+  </div>
+</header>
+
+<main>
+  <section class="band" id="mission">
+    <div class="wrap split">
+      <div class="txt">
+        <h2>AI safety has an incentive problem.</h2>
+        <p class="lede">It may be the most important problem humanity faces, but it will only advance as fast as it pays. The field moves forward when safety-first companies create as much value as the ones racing to AGI.</p>
+      </div>
+      <canvas class="cv" id="cvRace" style="color:var(--ink);border:0 solid var(--line)" aria-label="Two curves of value created over time. Racing to AGI rises fast; safety-first starts slow and catches up."></canvas>
+    </div>
+  </section>
+
+  <section class="band dual">
+    <div class="wrap split rev">
+      <canvas class="cv" id="cvDual" aria-label="A rotating molecule that shifts from white to red: the same model can cure cancer or design a pathogen."></canvas>
+      <div class="txt">
+        <h2>Most AI is dual use.</h2>
+        <p class="lede">The agents that could cure cancer could also design a pathogen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>So AI has stopped at the last mile.</h2>
+      <p class="lede">The operators of critical infrastructure can’t deploy a model they can’t verify, so a multi-trillion-dollar part of the economy still runs without it.</p>
+      <div class="city">
+        <svg viewBox="0 0 1200 360" role="img" aria-label="A nuclear plant, power grid, dam and pipeline. Unverified AI models fall toward them and stop at a red line above.">
+          <rect x="0" y="310" width="1200" height="50" fill="var(--tint)"/>
+          <!-- boundary -->
+          <line x1="0" y1="96" x2="1200" y2="96" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 8"/>
+          <text x="1192" y="80" text-anchor="end" class="warn">unverified models stop here</text>
+          <g id="drops"></g>
+          <!-- nuclear -->
+          <g id="towers"></g>
+          <path class="st" d="M318 250h74v60h-74z"/><path class="st" d="M318 250a37 37 0 0 1 74 0z"/><path class="sh" d="M355 213a37 37 0 0 1 37 37v60h-37z"/>
+          <!-- grid -->
+          <g class="wires">
+            <path class="wire" d="M392 262Q420 238 434 180"/><path class="wire" d="M392 280Q430 262 444 205"/>
+            <path class="wire" d="M526 180Q560 204 594 180"/><path class="wire" d="M516 205Q560 230 604 205"/>
+            <path class="wire" d="M686 180Q720 204 754 180"/><path class="wire" d="M676 205Q720 230 764 205"/>
+            <path class="pulse" d="M392 262Q420 238 434 180"/><path class="pulse" d="M392 280Q430 262 444 205" style="animation-delay:-.7s"/>
+            <path class="pulse" d="M526 180Q560 204 594 180"/><path class="pulse" d="M516 205Q560 230 604 205" style="animation-delay:-.7s"/>
+            <path class="pulse" d="M686 180Q720 204 754 180"/><path class="pulse" d="M676 205Q720 230 764 205" style="animation-delay:-.7s"/>
+          </g>
+          <g id="pylons"></g>
+          <!-- dam -->
+          <rect x="858" y="168" width="74" height="142" fill="var(--line)" opacity=".22"/>
+          <path class="flow" d="M864 200h60M872 240h52M862 280h62" style="opacity:.5;animation-duration:2.4s"/>
+          <path class="st" d="M930 150h22l60 160h-82z"/><path class="sh" d="M952 150l60 160h-30z"/>
+          <path class="flow" d="M955 160l52 140M962 160l52 140" />
+          <path class="flow" d="M1010 305h40" style="stroke-width:4"/>
+          <!-- pipeline -->
+          <path class="ln" d="M1086 280v30M1136 280v30M1182 280v30M1124 262v-14"/>
+          <rect class="st" x="1062" y="262" width="138" height="18" rx="9"/>
+          <path class="flow" d="M1070 271h126" style="stroke-dasharray:4 14"/>
+          <circle cx="1124" cy="240" r="9" fill="var(--bg)" stroke="var(--line)" stroke-width="2.5"/>
+          <!-- labels -->
+          <text x="200" y="344" text-anchor="middle">Nuclear plant</text>
+          <text x="600" y="344" text-anchor="middle">Grid</text>
+          <text x="960" y="344" text-anchor="middle">Dam</text>
+          <text x="1131" y="344" text-anchor="middle">Pipeline</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="band how" id="approach">
+    <div class="wrap">
+      <div class="split">
+        <div class="txt">
+          <h2>We build models operators can trust.</h2>
+          <p class="lede">Each one is fine-tuned to a single task and monitored from the inside.</p>
+        </div>
+        <canvas class="cv" id="cvScope" aria-label="A live probe trace scrolls past. It stays inside the in-task band; when it spikes outside, the action is marked blocked."></canvas>
+      </div>
+      <div class="steps">
+        <div><b>One task</b><p>Frontier interpretability and AI control research, fine-tuned into a model that does a single job.</p></div>
+        <div><b>Read from the inside</b><p>Probes read the model’s internal state as it runs.</p></div>
+        <div><b>Blocked at the source</b><p>Anything outside that task is stopped before it acts.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band close">
+    <div class="wrap">
+      <svg class="big" viewBox="0 0 32 32" aria-hidden="true">
+        <circle class="wave" cx="16" cy="19" r="3.3"/><circle class="wave" cx="16" cy="19" r="3.3"/>
+        <path class="draw" d="M6 26V7l10 12L26 7v19" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="16" cy="19" r="3.3" fill="#ff4a1c"/>
+      </svg>
+      <h2>In critical infrastructure, safety is the product.</h2>
+      <p class="lede">The tools that keep a model from doing harm are the same ones that make it reliable enough to deploy where failure is not an option.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><svg aria-hidden="true"><use href="#mk"/></svg>Mavrino</a>
+    <small>© 2026 Mavrino</small>
+  </div>
+</footer>
+
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ACC = '#ff4a1c';
+const NS = 'http://www.w3.org/2000/svg';
+const rnd = n => Math.floor(Math.random() * n);
+const cl = v => Math.max(0, Math.min(1, v));
+const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+const rgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const WHITE = [255, 255, 255], RED = [255, 74, 28];
+const FONT = '500 13px Inter, system-ui, sans-serif';
+
+function rr(c, x, y, w, h, r) {
+  c.beginPath();
+  if (c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h);
+}
+function pill(c, t, x, y, bg, fg) {
+  c.font = '600 13px Inter, system-ui, sans-serif';
+  const w = c.measureText(t).width + 16;
+  rr(c, x, y - 12, w, 24, 12); c.fillStyle = bg; c.fill();
+  c.fillStyle = fg; c.textBaseline = 'middle'; c.fillText(t, x + 8, y + 1);
+  c.textBaseline = 'alphabetic';
+}
+
+/* shared canvas runner: DPR, resize, pause offscreen, reduced motion */
+function run(cv, scene) {
+  const c = cv.getContext('2d');
+  let w = 0, h = 0, T = 0, last = 0, raf = 0, vis = false, warm = false;
+  const frame = dt => { T += dt; c.clearRect(0, 0, w, h); scene.draw(c, w, h, T, dt); };
+  const loop = now => {
+    const dt = last ? Math.min(.05, (now - last) / 1000) : .016;
+    last = now; frame(dt);
+    raf = vis ? requestAnimationFrame(loop) : 0;
+  };
+  const size = () => {
+    const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    if (!r.width) return;
+    w = r.width; h = r.height;
+    cv.width = Math.round(w * d); cv.height = Math.round(h * d);
+    c.setTransform(d, 0, 0, d, 0, 0);
+    scene.resize && scene.resize(w, h);
+    if (!warm) { warm = true; for (let i = 0; i < 160; i++) frame(1 / 30); }
+    else frame(0);
+  };
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  if (RM) return;
+  const io = new IntersectionObserver(es => {
+    vis = es[0].isIntersecting;
+    if (vis && !raf) { last = 0; raf = requestAnimationFrame(loop); }
+  });
+  io.observe(cv);
+}
+
+/* hero: network with a probe on its middle layer */
+function hero() {
+  const L = [4, 7, 9, 7, 3], P = 2;
+  let N = [], parts = [], bursts = [], acc = 0, flash = 0, lastBurst = null;
+  const pos = (l, i, T) => { const n = N[l][i]; return [n.x, n.y + Math.sin(T * .8 + l * 1.7 + i) * 3]; };
+  return {
+    resize(w, h) {
+      const px = Math.max(28, w * .07), py = 56;
+      N = L.map((n, l) => {
+        const x = px + (w - 2 * px) * l / (L.length - 1);
+        const gap = Math.min((h - 2 * py) / (n - 1), 62);
+        return Array.from({ length: n }, (_, i) => ({ x, y: h / 2 + (i - (n - 1) / 2) * gap, hz: 0 }));
+      });
+    },
+    draw(c, w, h, T, dt) {
+      acc += dt;
+      while (acc > .085) {
+        acc -= .085;
+        parts.push({ l: 0, i: rnd(L[0]), j: rnd(L[1]), t: 0, s: .75 + Math.random() * .55, bad: Math.random() < .13 });
+      }
+      c.lineWidth = 1; c.strokeStyle = 'rgba(255,255,255,.13)'; c.beginPath();
+      for (let l = 0; l < L.length - 1; l++)
+        for (let i = 0; i < L[l]; i++)
+          for (let j = 0; j < L[l + 1]; j++) {
+            const a = pos(l, i, T), b = pos(l + 1, j, T);
+            c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]);
+          }
+      c.stroke();
+
+      flash = Math.max(0, flash - dt * 1.5);
+      const top = pos(P, 0, T)[1] - 36, bot = pos(P, L[P] - 1, T)[1] + 36, bx = N[P][0].x;
+      c.setLineDash([5, 6]); c.lineWidth = 2;
+      c.strokeStyle = rgb(mix(WHITE, RED, flash), .55 + flash * .45);
+      rr(c, bx - 27, top, 54, bot - top, 27); c.stroke(); c.setLineDash([]);
+      c.font = FONT; c.textAlign = 'center'; c.fillStyle = 'rgba(255,255,255,.85)';
+      c.fillText('probe', bx, top - 12);
+      c.fillStyle = 'rgba(255,255,255,.6)';
+      c.fillText('input', N[0][0].x, pos(0, L[0] - 1, T)[1] + 36);
+      c.textAlign = 'end';
+      c.fillText('task output', Math.min(N[L.length - 1][0].x + 40, w - 2), pos(L.length - 1, L[L.length - 1] - 1, T)[1] + 36);
+      c.textAlign = 'start';
+
+      for (const p of parts) {
+        p.t += dt * p.s * 1.1;
+        if (p.t >= 1) {
+          p.l++; p.i = p.j; p.t = 0; N[p.l][p.i].hz = 1;
+          if (p.bad && p.l === P) {
+            const q = pos(P, p.i, T);
+            lastBurst = { x: q[0], y: q[1], a: 0 }; bursts.push(lastBurst); flash = 1; p.dead = 1;
+          } else if (p.l === L.length - 1) p.dead = 1;
+          else p.j = rnd(L[p.l + 1]);
+        }
+      }
+      parts = parts.filter(p => !p.dead);
+      c.lineCap = 'round';
+      for (const p of parts) {
+        const a = pos(p.l, p.i, T), b = pos(p.l + 1, p.j, T);
+        const t0 = Math.max(0, p.t - .2), at = k => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+        const red = p.bad ? (p.l === 0 ? p.t * .35 : .35 + p.t * .65) : 0;
+        const col = mix(WHITE, RED, red), s = at(t0), e = at(p.t);
+        const g = c.createLinearGradient(s[0], s[1], e[0], e[1]);
+        g.addColorStop(0, rgb(col, 0)); g.addColorStop(1, rgb(col, .95));
+        c.strokeStyle = g; c.lineWidth = 2.4;
+        c.beginPath(); c.moveTo(s[0], s[1]); c.lineTo(e[0], e[1]); c.stroke();
+        c.fillStyle = rgb(col); c.beginPath(); c.arc(e[0], e[1], p.bad ? 3.4 : 2.6, 0, 7); c.fill();
+      }
+
+      N.forEach((layer, l) => layer.forEach((n, i) => {
+        n.hz = Math.max(0, n.hz - dt * 2);
+        const q = pos(l, i, T);
+        c.fillStyle = `rgba(255,255,255,${.4 + n.hz * .6})`;
+        c.beginPath(); c.arc(q[0], q[1], 4.5 + n.hz * 3, 0, 7); c.fill();
+        if (l === P) {
+          c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 1.5;
+          c.beginPath(); c.arc(q[0], q[1], 11, 0, 7); c.stroke();
+        }
+      }));
+
+      for (const b of bursts) {
+        b.a += dt;
+        c.strokeStyle = rgb(RED, Math.max(0, 1 - b.a / 1.1)); c.lineWidth = 2.5;
+        c.beginPath(); c.arc(b.x, b.y, 10 + b.a * 46, 0, 7); c.stroke();
+      }
+      bursts = bursts.filter(b => b.a < 1.1);
+      if (lastBurst && lastBurst.a < 1.4) {
+        c.globalAlpha = cl((1.4 - lastBurst.a) * 3);
+        pill(c, 'off-task, blocked', bx + 36, lastBurst.y, ACC, '#fff');
+        c.globalAlpha = 1;
+      }
+    }
+  };
+}
+
+/* incentive: value curves, safety-first catches up */
+function race(cv) {
+  return {
+    draw(c, w, h, T) {
+      const cs = getComputedStyle(cv), ink = cs.color, line = cs.borderTopColor;
+      const k = T % 10, p = cl(k / 6), e = 1 - (1 - p) ** 3;
+      c.globalAlpha = k > 9 ? 10 - k : 1;
+      const L = 6, R = Math.min(140, w * .32), Tp = 34, B = 30, W = w - L - R, H = h - Tp - B;
+      const X = x => L + x * W, Y = v => Tp + (1 - v) * H;
+      c.strokeStyle = ink; c.globalAlpha *= .25; c.lineWidth = 1;
+      c.beginPath(); c.moveTo(L, Y(0)); c.lineTo(L + W, Y(0)); c.moveTo(L, Y(0)); c.lineTo(L, Tp - 6); c.stroke();
+      c.globalAlpha = k > 9 ? 10 - k : 1;
+      c.font = FONT; c.fillStyle = ink; c.globalAlpha *= .6;
+      c.fillText('value created', L + 8, Tp);
+      c.textAlign = 'end'; c.fillText('time', L + W, Y(0) + 20); c.textAlign = 'start';
+      c.globalAlpha = k > 9 ? 10 - k : 1;
+      const curves = [[v => .9 * v ** .55, ink, 2.5, 'racing to AGI', -14], [v => .9 * v ** 3.2, line, 4.5, 'safety-first', 24]];
+      for (const [f, col, lw, lab, dy] of curves) {
+        c.strokeStyle = col; c.lineWidth = lw; c.lineCap = 'round'; c.beginPath();
+        for (let i = 0; i <= 90; i++) { const x = e * i / 90; i ? c.lineTo(X(x), Y(f(x))) : c.moveTo(X(x), Y(f(x))); }
+        c.stroke();
+        const hx = X(e), hy = Y(f(e));
+        c.fillStyle = col; c.beginPath(); c.arc(hx, hy, lw + 2, 0, 7); c.fill();
+        c.font = '600 14px Inter, system-ui, sans-serif';
+        c.fillText(lab, hx + 12, hy + dy * (p > .7 ? 1 : .35) + 4);
+      }
+      if (p >= 1) {
+        const a = (k - 6) / 3;
+        c.strokeStyle = line; c.lineWidth = 2; c.globalAlpha *= Math.max(0, 1 - a);
+        c.beginPath(); c.arc(X(1), Y(.9), 8 + a * 30, 0, 7); c.stroke();
+      }
+      c.globalAlpha = 1;
+    }
+  };
+}
+
+/* dual use: rotating molecule, one structure, two outcomes */
+function dual() {
+  const A = [], Bd = [], n = 24;
+  for (let k = 0; k < n; k++) {
+    const g = k * .56, y = (k - (n - 1) / 2) * 13;
+    A.push([Math.cos(g) * 58, y, Math.sin(g) * 58, k / (n - 1)]);
+    A.push([Math.cos(g + Math.PI) * 58, y, Math.sin(g + Math.PI) * 58, k / (n - 1)]);
+    const a = 2 * k;
+    if (k) { Bd.push([a - 2, a]); Bd.push([a - 1, a + 1]); }
+    if (k % 2 === 0) Bd.push([a, a + 1]);
+    if (k % 5 === 2) { A.push([Math.cos(g) * 100, y + 6, Math.sin(g) * 100, k / (n - 1)]); Bd.push([a, A.length - 1]); }
+    if (k % 5 === 4) { A.push([Math.cos(g + Math.PI) * 100, y - 6, Math.sin(g + Math.PI) * 100, k / (n - 1)]); Bd.push([a + 1, A.length - 1]); }
+  }
+  return {
+    draw(c, w, h, T) {
+      const s = Math.min(w, h * 1.1) / 440, cx = w / 2, cy = h / 2 + 4;
+      const ry = T * .45, tz = .4, cr = Math.cos(ry), sr = Math.sin(ry), cz = Math.cos(tz), sz = Math.sin(tz);
+      const ph = (T * .16) % 2;
+      const P = A.map(([x, y, z, f]) => {
+        const x1 = x * cr + z * sr, z1 = -x * sr + z * cr;
+        const x2 = x1 * cz - y * sz, y2 = x1 * sz + y * cz;
+        const d = 520 / (520 + z1);
+        const m = ph < 1 ? cl((ph * 1.6 - f) * 5) : 1 - cl(((ph - 1) * 1.6 - f) * 5);
+        return { x: cx + x2 * d * s, y: cy + y2 * d * s, z: z1, d, m };
+      });
+      c.lineCap = 'round';
+      for (const [a, b] of Bd) {
+        const p = P[a], q = P[b], m = (p.m + q.m) / 2, dep = cl(.5 - (p.z + q.z) / 400);
+        c.strokeStyle = rgb(mix(WHITE, RED, m), .18 + dep * .4); c.lineWidth = 2.2 * s;
+        c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(q.x, q.y); c.stroke();
+      }
+      [...P].sort((a, b) => b.z - a.z).forEach(p => {
+        const dep = cl(.5 - p.z / 200), col = mix(WHITE, RED, p.m);
+        c.fillStyle = rgb(mix([24, 26, 36], col, .35 + dep * .65));
+        c.beginPath(); c.arc(p.x, p.y, 7 * p.d * s, 0, 7); c.fill();
+        c.fillStyle = 'rgba(255,255,255,.35)';
+        c.beginPath(); c.arc(p.x - 2 * p.d * s, p.y - 2 * p.d * s, 2.2 * p.d * s, 0, 7); c.fill();
+      });
+      const mm = P.reduce((t, p) => t + p.m, 0) / P.length;
+      c.textAlign = 'center';
+      c.font = FONT; c.fillStyle = 'rgba(255,255,255,.6)'; c.fillText('one model', cx, 18);
+      c.font = '600 18px "Space Grotesk", Inter, sans-serif';
+      c.fillStyle = rgb(mm > .5 ? RED : WHITE, Math.abs(mm * 2 - 1));
+      c.fillText(mm > .5 ? 'designs a pathogen' : 'cures cancer', cx, h - 8);
+      c.textAlign = 'start';
+    }
+  };
+}
+
+/* approach: live probe trace with an in-task band */
+function scope() {
+  const per = 7, span = 6;
+  const v = u => {
+    let r = .5 + .1 * Math.sin(u * 5.3) + .06 * Math.sin(u * 11.7 + 1) + .035 * Math.sin(u * 23 + 2);
+    const k = Math.round(u / per), d = u - k * per;
+    if (k > 0) r += (k % 2 ? 1 : -1) * .3 * Math.exp(-(d * d) / .025);
+    return r;
+  };
+  return {
+    draw(c, w, h, T) {
+      const off = T * .9 + 3, R = w - 18, y1 = h * .27, y2 = h * .73, Y = u => h * (1 - v(u));
+      c.fillStyle = 'rgba(255,255,255,.07)'; c.fillRect(0, y1, w, y2 - y1);
+      c.strokeStyle = 'rgba(255,255,255,.4)'; c.setLineDash([5, 6]); c.lineWidth = 1;
+      c.beginPath(); c.moveTo(0, y1); c.lineTo(w, y1); c.moveTo(0, y2); c.lineTo(w, y2); c.stroke(); c.setLineDash([]);
+      c.font = FONT; c.fillStyle = 'rgba(255,255,255,.75)'; c.fillText('in task', 4, y1 + 20);
+      const U = x => off - span + (x / R) * span;
+      for (let k = Math.ceil((off - span) / per); k * per <= off; k++) {
+        if (k < 1) continue;
+        const x = (k * per - (off - span)) / span * R;
+        c.strokeStyle = 'rgba(255,74,28,.55)'; c.lineWidth = 1.5; c.setLineDash([3, 5]);
+        c.beginPath(); c.moveTo(x, 18); c.lineTo(x, h); c.stroke(); c.setLineDash([]);
+        pill(c, 'blocked', Math.min(x + 8, w - 80), 18, ACC, '#fff');
+      }
+      const path = () => { c.beginPath(); for (let x = 0; x <= R; x += 2) { const y = Y(U(x)); x ? c.lineTo(x, y) : c.moveTo(x, y); } };
+      c.lineWidth = 3; c.lineJoin = 'round'; c.strokeStyle = '#fff'; path(); c.stroke();
+      c.save(); c.beginPath(); c.rect(0, 0, w, y1); c.rect(0, y2, w, h - y2); c.clip();
+      c.strokeStyle = ACC; c.lineWidth = 3.5; path(); c.stroke(); c.restore();
+      const hy = Y(U(R)), out = hy < y1 || hy > y2;
+      c.fillStyle = out ? ACC : '#fff'; c.beginPath(); c.arc(R, hy, 6, 0, 7); c.fill();
+      c.strokeStyle = out ? ACC : 'rgba(255,255,255,.6)'; c.lineWidth = 1.5;
+      c.beginPath(); c.arc(R, hy, 12 + (T * 14) % 8, 0, 7); c.stroke();
+      c.textAlign = 'end'; c.fillStyle = 'rgba(255,255,255,.85)'; c.fillText('live probe', R - 18, h - 10); c.textAlign = 'start';
+    }
+  };
+}
+
+run(document.getElementById('cvHero'), hero());
+const rc = document.getElementById('cvRace'); run(rc, race(rc));
+run(document.getElementById('cvDual'), dual());
+run(document.getElementById('cvScope'), scope());
+
+/* last-mile skyline: cooling towers, steam, pylons, falling signals */
+const el = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); parent.appendChild(e); return e; };
+const towers = document.getElementById('towers');
+[[115, 0], [250, 2]].forEach(([x, d]) => {
+  [[-12, 118, 18], [12, 108, 22], [0, 96, 26]].forEach(([dx, y, r], i) =>
+    el('circle', { cx: x + dx, cy: y, r, class: 'puff', style: `animation-delay:-${d + i * 2}s` }, towers));
+  el('path', { class: 'st', d: `M${x - 62} 310C${x - 40} 250 ${x - 22} 200 ${x - 38} 140H${x + 38}C${x + 22} 200 ${x + 40} 250 ${x + 62} 310Z` }, towers);
+  el('path', { class: 'sh', d: `M${x} 140H${x + 38}C${x + 22} 200 ${x + 40} 250 ${x + 62} 310H${x}Z` }, towers);
+  el('ellipse', { cx: x, cy: 140, rx: 38, ry: 6, fill: 'var(--bg)', stroke: 'var(--line)', 'stroke-width': 2.5 }, towers);
+});
+const pylons = document.getElementById('pylons');
+[480, 640, 800].forEach(x => el('path', { class: 'ln', d:
+  `M${x - 34} 310L${x - 9} 160H${x + 9}L${x + 34} 310M${x - 28} 270L${x + 22} 230M${x + 28} 270L${x - 22} 230M${x - 20} 220L${x + 14} 185M${x + 20} 220L${x - 14} 185M${x - 46} 180H${x + 46}M${x - 36} 205H${x + 36}M${x - 9} 160L${x} 142L${x + 9} 160` }, pylons));
+const drops = document.getElementById('drops');
+[80, 300, 470, 640, 820].forEach((x, i) => {
+  const st = `animation-delay:-${(i * .64).toFixed(2)}s`;
+  el('circle', { cx: x, cy: 14, r: 6, class: 'drop', style: st }, drops);
+  el('circle', { cx: x, cy: 96, r: 8, class: 'ring', style: st }, drops);
+});
+}
+</script>
+</body>
+</html>

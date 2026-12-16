@@ -1,47 +1,53 @@
-/* Layout and art. Colours come from Mavrino's theme: white, cream, orange. */
+/* Layout and art. Every colour is white, cream or orange from Mavrino's theme. */
 :root { color-scheme: light; }
 body { background: var(--color-background-body); overflow-x: clip; }
 html { scroll-behavior: smooth; }
 .wrap { width: 100%; max-width: 1200px; margin-inline: auto; }
 .band { padding-block: clamp(56px, 9vw, 140px); padding-inline: max(5vw, var(--spacing-4)); }
-.soft { opacity: 0.8; }
 .wordmark { font: 600 20px/1 var(--font-family-heading); letter-spacing: -0.02em; }
-.hero .mark { color: var(--brand-orange); }
-.navlink { padding: var(--spacing-3) var(--spacing-4); border-radius: var(--radius-full); font-weight: 500; }
-.navlink:hover { background: var(--color-accent-muted); }
-a:focus-visible { outline: 2px solid var(--brand-orange); outline-offset: 3px; }
+.photo .mark { color: var(--brand-white); --mark-core: var(--brand-cream); }
+.navlink { padding: var(--spacing-3) var(--spacing-4); border-radius: var(--radius-full); font-weight: 500;
+  border: 1.5px solid color-mix(in srgb, var(--brand-white) 70%, transparent); }
+.navlink:hover { background: color-mix(in srgb, var(--brand-white) 18%, transparent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--brand-orange); outline-offset: 3px; }
+.photo a:focus-visible { outline-color: var(--brand-white); }
 
-.hero { color: var(--color-text-primary); padding-top: var(--spacing-5); min-height: min(100vh, 820px); }
-.hero-grid { flex: 1; margin-top: clamp(16px, 3vw, 40px); }
-.hero h1 { font-size: clamp(42px, 6vw, 80px); line-height: 1; letter-spacing: -0.04em; font-weight: 500; }
-#mission h2 { font-size: clamp(34px, 4.6vw, 60px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 500; }
-#mission { background: var(--brand-cream); }
-.art { display: block; width: 100%; color: var(--color-text-primary); }
-.hero-art { height: clamp(340px, 56vh, 580px); }
-.point { border-top: 2px solid var(--brand-orange); padding-top: var(--spacing-4); }
-
-/* Finale: a three-tone desert sunset, the wordmark across the orange ground, ripples from the core. */
-.finale { position: relative; isolation: isolate; overflow: hidden; color: var(--brand-white); background: var(--brand-orange);
-  min-height: max(100vh, 640px); justify-content: space-between;
-  padding: clamp(72px, 10vw, 140px) max(5vw, var(--spacing-4)) max(var(--spacing-6), env(safe-area-inset-bottom)); }
-.finale-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%;
-  z-index: -2; animation: drift 40s ease-in-out infinite alternate; }
-.finale::after { content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--brand-orange) 85%, transparent) 0%, color-mix(in srgb, var(--brand-orange) 45%, transparent) 30%, transparent 50%, transparent 58%, color-mix(in srgb, var(--brand-orange) 70%, transparent) 100%); }
+/* Full-bleed three-tone photographs, drifting slowly, washed in orange where text sits. */
+.photo { position: relative; isolation: isolate; overflow: hidden; color: var(--brand-white); background: var(--brand-orange); }
+.photo-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2;
+  animation: drift 40s ease-in-out infinite alternate; }
+.photo::after { content: ""; position: absolute; inset: 0; z-index: -1; }
 @keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.1) translateY(-1.5%); } }
-.finale-title { font-size: clamp(40px, 6.4vw, 88px); line-height: 1; letter-spacing: -0.04em; font-weight: 500; color: var(--brand-white); }
-.giant { display: block; margin: auto calc(-1 * max(5vw, var(--spacing-4))) 0; text-align: center;
+
+.hero { min-height: max(100vh, 600px); padding-top: var(--spacing-5); justify-content: space-between; }
+.hero .photo-bg { object-position: 50% 70%; }
+.hero::after { background: linear-gradient(0deg, color-mix(in srgb, var(--brand-orange) 88%, transparent) 0%, color-mix(in srgb, var(--brand-orange) 40%, transparent) 38%, transparent 62%),
+  linear-gradient(180deg, color-mix(in srgb, var(--brand-orange) 80%, transparent) 0%, color-mix(in srgb, var(--brand-orange) 30%, transparent) 14%, transparent 26%); }
+.hero-text { margin-top: auto; }
+.hero h1 { font-size: clamp(48px, 8.5vw, 128px); line-height: 0.95; letter-spacing: -0.045em; font-weight: 500; max-width: 9em; }
+.hero-text > :last-child { font-size: clamp(18px, 1.8vw, 24px); max-width: 28em; }
+
+.contact { color: var(--brand-orange); background: var(--brand-white); }
+.contact h2 { font-size: clamp(38px, 5.4vw, 72px); line-height: 1; letter-spacing: -0.04em; font-weight: 500; }
+.contact h2 + * { font-size: clamp(20px, 2vw, 26px); }
+.contact form button[type=submit] { align-self: start; min-width: 160px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.finale { min-height: max(100vh, 600px); justify-content: flex-end;
+  padding: var(--spacing-10) max(5vw, var(--spacing-4)) max(var(--spacing-6), env(safe-area-inset-bottom)); }
+.finale .photo-bg { object-position: 50% 45%; }
+.finale::after { background: linear-gradient(180deg, transparent 55%, color-mix(in srgb, var(--brand-orange) 70%, transparent) 100%); }
+.giant { display: block; margin: 0 calc(-1 * max(5vw, var(--spacing-4))); text-align: center;
   font: 600 clamp(96px, 25.5vw, 400px)/0.78 var(--font-family-heading); letter-spacing: -0.065em; color: var(--brand-white);
   white-space: nowrap; user-select: none; }
 .giant .i { position: relative; font: inherit; color: inherit; }
 .tittle { position: absolute; left: 50%; top: 0.31em; width: 0.13em; height: 0.13em; border-radius: var(--radius-full);
-  transform: translateX(-50%); background: var(--brand-orange); }
+  transform: translateX(-50%); background: var(--brand-orange); box-shadow: 0 0 0 0.018em var(--brand-white); }
 .tittle::before, .tittle::after { content: ""; position: absolute; inset: 0; border-radius: inherit;
   border: 2px solid var(--brand-orange); animation: ripple 4s ease-out infinite; }
 .tittle::after { animation-delay: 2s; }
 @keyframes ripple { from { transform: scale(1); opacity: 0.9; } to { transform: scale(7); opacity: 0; } }
-.finale .mark { color: var(--brand-white); --mark-core: var(--brand-cream); }
-.baseline { border-top: var(--border-width) solid color-mix(in srgb, var(--brand-white) 40%, transparent); padding-top: var(--spacing-5); margin-top: var(--spacing-6); }
+.baseline { border-top: var(--border-width) solid color-mix(in srgb, var(--brand-white) 45%, transparent); padding-top: var(--spacing-5); margin-top: var(--spacing-6); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; }

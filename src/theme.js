@@ -3,7 +3,7 @@ import {neutralTheme} from '@astryxdesign/theme-neutral';
 
 const sans = 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
 
-// Neutral, recoloured for Mavrino: cobalt and ink are the two main colours, signal vermilion the accent.
+// Neutral, recoloured for Mavrino from a desert dusk: violet and apricot are the two main colours, ember the accent.
 export const mavrinoTheme = defineTheme({
   name: 'mavrino',
   extends: neutralTheme,
@@ -14,19 +14,20 @@ export const mavrinoTheme = defineTheme({
     code: {family: 'ui-monospace', fallbacks: '"SF Mono", Monaco, Consolas, monospace'},
   },
   tokens: {
-    '--color-accent': ['#1a3cff', '#8ea0ff'],
-    '--color-accent-muted': ['#e8edff', '#121a45'],
-    '--color-text-accent': ['#1a3cff', '#8ea0ff'],
-    '--color-icon-accent': ['#1a3cff', '#8ea0ff'],
-    '--color-on-accent': ['#ffffff', '#070a1c'],
-    '--color-background-body': ['#ffffff', '#070a1c'],
+    '--color-accent': ['#241e3a', '#f7c4a0'],
+    '--color-accent-muted': ['#efe6e0', '#2c2545'],
+    '--color-text-accent': ['#241e3a', '#f7c4a0'],
+    '--color-icon-accent': ['#241e3a', '#f7c4a0'],
+    '--color-on-accent': ['#f8f4ef', '#17132a'],
+    '--color-text-primary': ['#241e3a', '#f8f4ef'],
+    '--color-text-secondary': ['#6b6478', '#b9b0c4'],
+    '--color-border': ['#e6ddd6', '#342d4a'],
+    '--color-background-body': ['#f8f4ef', '#17132a'],
   },
   localTokens: {
-    '--brand-cobalt': '#1a3cff',
-    '--brand-ink': '#0b0d14',
-    '--brand-signal': '#ff4a1c',
-    '--brand-paper': '#ffffff',
-    '--brand-tint': ['#e8edff', '#111a47'],
-    '--brand-steam': ['#dde2ef', '#262e55'],
+    '--brand-dusk': '#241e3a',
+    '--brand-apricot': '#f7c4a0',
+    '--brand-ember': '#e8572a',
+    '--brand-paper': '#f8f4ef',
   },
 });

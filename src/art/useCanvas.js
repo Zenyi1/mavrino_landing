@@ -35,9 +35,11 @@ export function useCanvas(makeScene) {
   return ref;
 }
 
+// The canvas draws in its own text colour (it follows the theme) with ember for what gets blocked.
 export const brand = el => {
-  const s = getComputedStyle(el), v = n => s.getPropertyValue(n).trim();
-  return {cobalt: v('--brand-cobalt') || '#1a3cff', signal: v('--brand-signal') || '#ff4a1c', paper: v('--brand-paper') || '#ffffff'};
+  const s = getComputedStyle(el);
+  const ink = s.color.match(/\d+/g).slice(0, 3).map(Number);
+  return {ink, ember: s.getPropertyValue('--brand-ember').trim() || '#e8572a', paper: s.getPropertyValue('--brand-paper').trim() || '#f8f4ef'};
 };
 export const hexRgb = hex => { const n = parseInt(hex.replace('#', ''), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
 export const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));

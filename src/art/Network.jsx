@@ -15,13 +15,13 @@ function scene(cv) {
       });
     },
     draw(c, w, h, T, dt) {
-      const b = brand(cv), W = hexRgb(b.paper), R = hexRgb(b.signal);
+      const b = brand(cv), W = b.ink, R = hexRgb(b.ember);
       acc += dt;
       while (acc > 0.085) {
         acc -= 0.085;
         parts.push({l: 0, i: rnd(L[0]), j: rnd(L[1]), t: 0, s: 0.75 + Math.random() * 0.55, bad: Math.random() < 0.13});
       }
-      c.lineWidth = 1; c.strokeStyle = rgba(W, 0.13); c.beginPath();
+      c.lineWidth = 1; c.strokeStyle = rgba(W, 0.09); c.beginPath();
       for (let l = 0; l < L.length - 1; l++)
         for (let i = 0; i < L[l]; i++)
           for (let j = 0; j < L[l + 1]; j++) {
@@ -64,16 +64,16 @@ function scene(cv) {
         const col = mix(W, R, red), s = at(Math.max(0, p.t - 0.2)), e = at(p.t);
         const g = c.createLinearGradient(s[0], s[1], e[0], e[1]);
         g.addColorStop(0, rgba(col, 0)); g.addColorStop(1, rgba(col, 0.95));
-        c.strokeStyle = g; c.lineWidth = 2.4;
+        c.strokeStyle = g; c.lineWidth = 1.6;
         c.beginPath(); c.moveTo(s[0], s[1]); c.lineTo(e[0], e[1]); c.stroke();
-        c.fillStyle = rgba(col); c.beginPath(); c.arc(e[0], e[1], p.bad ? 3.4 : 2.6, 0, 7); c.fill();
+        c.fillStyle = rgba(col); c.beginPath(); c.arc(e[0], e[1], p.bad ? 3 : 2, 0, 7); c.fill();
       }
 
       N.forEach((layer, l) => layer.forEach((n, i) => {
         n.hz = Math.max(0, n.hz - dt * 2);
         const q = pos(l, i, T);
         c.fillStyle = rgba(W, 0.4 + n.hz * 0.6);
-        c.beginPath(); c.arc(q[0], q[1], 4.5 + n.hz * 3, 0, 7); c.fill();
+        c.beginPath(); c.arc(q[0], q[1], 3.5 + n.hz * 2.5, 0, 7); c.fill();
         if (l === P) { c.strokeStyle = rgba(W, 0.7); c.lineWidth = 1.5; c.beginPath(); c.arc(q[0], q[1], 11, 0, 7); c.stroke(); }
       }));
 
@@ -85,7 +85,7 @@ function scene(cv) {
       bursts = bursts.filter(k => k.a < 1.1);
       if (lastBurst && lastBurst.a < 1.4) {
         c.globalAlpha = Math.max(0, Math.min(1, (1.4 - lastBurst.a) * 3));
-        pill(c, 'off-task, blocked', Math.min(bx + 36, w - 132), lastBurst.y, b.signal, b.paper);
+        pill(c, 'off-task, blocked', Math.min(bx + 36, w - 132), lastBurst.y, b.ember, b.paper);
         c.globalAlpha = 1;
       }
     },
